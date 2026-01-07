@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { TopBar, MainNav } from '@/components/nav';
+import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
   title: 'Teknixo - Computer & CCTV Accessories',
@@ -15,11 +16,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="bg-zinc-950 text-white antialiased">
-        <TopBar />
-        <MainNav />
-        <main>{children}</main>
-      </body>
+    <body>
+  <TopBar />
+  <MainNav />
+  <main>{children}</main>
+  <Footer />
+</body>
     </html>
   );
 }

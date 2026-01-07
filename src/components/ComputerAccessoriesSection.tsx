@@ -1,0 +1,111 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { Star } from 'lucide-react';
+import { computerAccessories, ComputerAccessory } from '@/data/products';
+import { getProductIcon } from '@/lib/getProductIcon';
+
+function RatingStars({ value }: { value: number }) {
+  const full = Math.floor(value);
+  const stars = Array.from({ length: 5 }, (_, i) => i < full);
+
+  return (
+    <div className="flex items-center gap-0.5">
+      {stars.map((filled, i) => (
+        <Star
+          key={i}
+          className="w-3.5 h-3.5"
+          strokeWidth={1.5}
+          fill={filled ? '#eab308' : 'transparent'}
+          color={filled ? '#eab308' : '#52525b'}
+        />
+      ))}
+      <span className="ml-1 text-[11px] text-zinc-400">
+        {value.toFixed(1)}
+      </span>
+    </div>
+  );
+}
+
+function TypeBadge({ product }: { product: ComputerAccessory }) {
+  return (
+    <div className="inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[10px] uppercase tracking-wide text-cyan-300 border border-cyan-500/40">
+      {getProductIcon(product.iconKey)}
+      <span>{product.type}</span>
+    </div>
+  );
+}
+
+export default function ComputerAccessoriesSection() {
+  return (
+    <section className="w-full bg-zinc-950 border-t border-zinc-900">
+      <div className="mx-auto max-w-7xl px-4 py-10 md:py-14">
+        {/* Header */}
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-xl md:text-2xl font-semibold">
+              Computer <span className="text-cyan-400">Accessories</span>
+            </h2>
+            <p className="mt-1 text-xs md:text-sm text-zinc-400">
+              NVMe, cabinets, RAM, monitors, SSDs and connectors for custom PC builds.
+            </p>
+          </div>
+          <button className="hidden sm:inline-flex text-xs px-4 py-2 rounded-full border border-zinc-700 hover:border-cyan-500 hover:text-cyan-400 transition-colors">
+            View all accessories
+          </button>
+        </div>
+
+        {/* Grid */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
+          {computerAccessories.map((p, index) => (
+            <motion.article
+              key={p.id}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: index * 0.06, duration: 0.35 }}
+              whileHover={{ y: -6, scale: 1.02 }}
+              className="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/80 shadow-sm shadow-cyan-500/10"
+            >
+              {/* Image */}
+              <div className="relative h-40 overflow-hidden">
+                <div
+                  className="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                  style={{ backgroundImage: `url(${p.image})` }}
+                />
+                <div className="absolute left-3 top-3">
+                  <TypeBadge product={p} />
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="px-3.5 py-3 space-y-2">
+                <h3 className="text-sm font-medium line-clamp-2 group-hover:text-cyan-300 transition-colors">
+                  {p.name}
+                </h3>
+
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-sm font-semibold text-emerald-400">
+                        ₹{p.price.toLocaleString('en-IN')}
+                      </span>
+                      <span className="text-[11px] text-zinc-500 line-through">
+                        ₹{p.mrp.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                  </div>
+                  <RatingStars value={p.rating} />
+                </div>
+
+                <button className="mt-2 w-full rounded-full bg-zinc-800 text-xs py-1.5 text-zinc-200 border border-zinc-700 group-hover:border-cyan-500 group-hover:text-cyan-300 transition-colors">
+                  Add to cart
+                </button>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -2,59 +2,8 @@
 
 import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
-
-type Product = {
-  id: number;
-  name: string;
-  category: string;
-  mrp: number;
-  price: number;
-  rating: number;
-  image: string;
-};
-
-const products: Product[] = [
-  {
-    id: 1,
-    name: 'Kingston 240GB SSD',
-    category: 'SSD',
-    mrp: 2999,
-    price: 1999,
-    rating: 4.8,
-    image:
-      'https://images.pexels.com/photos/50711/hard-drive-hard-disc-hdd-data-50711.jpeg?auto=compress&cs=tinysrgb&w=800',
-  },
-  {
-    id: 2,
-    name: 'Corsair 8GB DDR4 RAM',
-    category: 'RAM',
-    mrp: 3499,
-    price: 2499,
-    rating: 4.7,
-    image:
-      'https://images.pexels.com/photos/160768/hardware-computer-pc-ram-160768.jpeg?auto=compress&cs=tinysrgb&w=800',
-  },
-  {
-    id: 3,
-    name: '8CH HD DVR',
-    category: 'DVR',
-    mrp: 5999,
-    price: 4499,
-    rating: 4.6,
-    image:
-      'https://images.pexels.com/photos/96612/pexels-photo-96612.jpeg?auto=compress&cs=tinysrgb&w=800',
-  },
-  {
-    id: 4,
-    name: 'TP-Link WiFi Router',
-    category: 'Router',
-    mrp: 2499,
-    price: 1799,
-    rating: 4.5,
-    image:
-      'https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=800',
-  },
-];
+import { newProducts, NewProduct } from '@/data/products';
+import { getProductIcon } from '@/lib/getProductIcon';
 
 function getDiscount(mrp: number, price: number) {
   return Math.round(((mrp - price) / mrp) * 100);
@@ -75,7 +24,18 @@ function RatingStars({ value }: { value: number }) {
           color={filled ? '#eab308' : '#52525b'}
         />
       ))}
-      <span className="ml-1 text-[11px] text-zinc-400">{value.toFixed(1)}</span>
+      <span className="ml-1 text-[11px] text-zinc-400">
+        {value.toFixed(1)}
+      </span>
+    </div>
+  );
+}
+
+function ProductBadge({ product }: { product: NewProduct }) {
+  return (
+    <div className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[10px] uppercase tracking-wide text-cyan-300 border border-cyan-500/40">
+      {getProductIcon(product.iconKey)}
+      <span>{product.category}</span>
     </div>
   );
 }
@@ -101,7 +61,7 @@ export default function NewProductsSection() {
 
         {/* Grid */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((p, index) => {
+          {newProducts.map((p, index) => {
             const discount = getDiscount(p.mrp, p.price);
             return (
               <motion.article
@@ -119,9 +79,7 @@ export default function NewProductsSection() {
                     className="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
                     style={{ backgroundImage: `url(${p.image})` }}
                   />
-                  <div className="absolute left-3 top-3 rounded-full bg-black/70 px-2 py-0.5 text-[10px] uppercase tracking-wide text-cyan-300 border border-cyan-500/40">
-                    {p.category}
-                  </div>
+                  <ProductBadge product={p} />
                   {discount > 0 && (
                     <div className="absolute right-3 top-3 rounded-full bg-emerald-500 text-[11px] px-2 py-0.5 font-semibold text-black">
                       -{discount}%
